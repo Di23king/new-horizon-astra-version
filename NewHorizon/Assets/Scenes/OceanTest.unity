@@ -1,0 +1,241 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_SceneGUID: 00000000000000000000000000000000
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 1
+  m_FogColor: {r: 0.56, g: 0.77, b: 0.9, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.0045
+--- !u!1 &100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Name: SunDirectionalLight
+  m_IsActive: 1
+  m_Component:
+  - component: {fileID: 101}
+  - component: {fileID: 102}
+  - component: {fileID: 103}
+--- !u!4 &101
+Transform:
+  m_GameObject: {fileID: 100}
+  m_LocalRotation: {x: 0.3, y: 0.8, z: -0.3, w: 0.4}
+  m_LocalPosition: {x: 0, y: 20, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+--- !u!108 &102
+Light:
+  m_GameObject: {fileID: 100}
+  m_Type: 1
+  m_Color: {r: 1, g: 0.95, b: 0.88, a: 1}
+  m_Intensity: 1.2
+  m_Shadows:
+    m_Type: 2
+--- !u!114 &103
+MonoBehaviour:
+  m_GameObject: {fileID: 100}
+  m_Script: {fileID: 11500000, guid: c5000000000000000000000000000002, type: 3}
+  sunLight: {fileID: 102}
+--- !u!1 &200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Name: OceanSurface
+  m_TagString: Ocean
+  m_IsActive: 1
+  m_Component:
+  - component: {fileID: 201}
+  - component: {fileID: 202}
+  - component: {fileID: 203}
+  - component: {fileID: 204}
+  - component: {fileID: 205}
+--- !u!4 &201
+Transform:
+  m_GameObject: {fileID: 200}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+--- !u!33 &202
+MeshFilter:
+  m_GameObject: {fileID: 200}
+--- !u!23 &203
+MeshRenderer:
+  m_GameObject: {fileID: 200}
+  m_Materials:
+  - {fileID: 2100000, guid: b4000000000000000000000000000001, type: 3}
+--- !u!114 &204
+MonoBehaviour:
+  m_GameObject: {fileID: 200}
+  m_Script: {fileID: 11500000, guid: c2000000000000000000000000000002, type: 3}
+--- !u!114 &205
+MonoBehaviour:
+  m_GameObject: {fileID: 200}
+  m_Script: {fileID: 11500000, guid: c2000000000000000000000000000001, type: 3}
+  followTarget: {fileID: 401}
+--- !u!1 &300
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Name: StarterRaft
+  m_IsActive: 1
+  m_Component:
+  - component: {fileID: 301}
+  - component: {fileID: 302}
+  - component: {fileID: 303}
+--- !u!4 &301
+Transform:
+  m_GameObject: {fileID: 300}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+--- !u!114 &302
+MonoBehaviour:
+  m_GameObject: {fileID: 300}
+  m_Script: {fileID: 11500000, guid: c2000000000000000000000000000003, type: 3}
+--- !u!114 &303
+MonoBehaviour:
+  m_GameObject: {fileID: 300}
+  m_Script: {fileID: 11500000, guid: c3000000000000000000000000000001, type: 3}
+--- !u!1 &400
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Name: Player
+  m_TagString: Player
+  m_IsActive: 1
+  m_Component:
+  - component: {fileID: 401}
+  - component: {fileID: 402}
+  - component: {fileID: 403}
+  - component: {fileID: 404}
+--- !u!4 &401
+Transform:
+  m_GameObject: {fileID: 400}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1, y: 0.35, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 411}
+--- !u!143 &402
+CharacterController:
+  m_GameObject: {fileID: 400}
+  m_Height: 1.8
+  m_Radius: 0.35
+  m_Center: {x: 0, y: 0.9, z: 0}
+  m_StepOffset: 0.45
+--- !u!114 &403
+MonoBehaviour:
+  m_GameObject: {fileID: 400}
+  m_Script: {fileID: 11500000, guid: c5000000000000000000000000000001, type: 3}
+--- !u!114 &404
+MonoBehaviour:
+  m_GameObject: {fileID: 400}
+  m_Script: {fileID: 11500000, guid: c4000000000000000000000000000001, type: 3}
+  inputActions: {fileID: -944628639613478452, guid: b2000000000000000000000000000001, type: 3}
+  cameraPivot: {fileID: 411}
+--- !u!1 &410
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Name: CameraPivot
+  m_IsActive: 1
+  m_Component:
+  - component: {fileID: 411}
+--- !u!4 &411
+Transform:
+  m_GameObject: {fileID: 410}
+  m_Father: {fileID: 401}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.62, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 421}
+--- !u!1 &420
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Name: Main Camera
+  m_TagString: MainCamera
+  m_IsActive: 1
+  m_Component:
+  - component: {fileID: 421}
+  - component: {fileID: 422}
+  - component: {fileID: 423}
+--- !u!4 &421
+Transform:
+  m_GameObject: {fileID: 420}
+  m_Father: {fileID: 411}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 431}
+--- !u!20 &422
+Camera:
+  m_GameObject: {fileID: 420}
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.56, g: 0.77, b: 0.9, a: 1}
+  field of view: 68
+  near clip plane: 0.08
+  far clip plane: 600
+--- !u!81 &423
+AudioListener:
+  m_GameObject: {fileID: 420}
+--- !u!1 &430
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Name: FirstPersonHands
+  m_IsActive: 1
+  m_Component:
+  - component: {fileID: 431}
+  - component: {fileID: 432}
+--- !u!4 &431
+Transform:
+  m_GameObject: {fileID: 430}
+  m_Father: {fileID: 421}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+--- !u!114 &432
+MonoBehaviour:
+  m_GameObject: {fileID: 430}
+  m_Script: {fileID: 11500000, guid: c4000000000000000000000000000002, type: 3}
+--- !u!1 &500
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Name: SurvivalHUD
+  m_IsActive: 1
+  m_Component:
+  - component: {fileID: 501}
+  - component: {fileID: 502}
+--- !u!4 &501
+Transform:
+  m_GameObject: {fileID: 500}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+--- !u!114 &502
+MonoBehaviour:
+  m_GameObject: {fileID: 500}
+  m_Script: {fileID: 11500000, guid: c6000000000000000000000000000002, type: 3}
+  playerStats: {fileID: 403}
+  playerController: {fileID: 404}
+  dayNightCycle: {fileID: 103}
+--- !u!1 &600
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Name: OceanSessionBootstrap
+  m_IsActive: 1
+  m_Component:
+  - component: {fileID: 601}
+  - component: {fileID: 602}
+--- !u!4 &601
+Transform:
+  m_GameObject: {fileID: 600}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+--- !u!114 &602
+MonoBehaviour:
+  m_GameObject: {fileID: 600}
+  m_Script: {fileID: 11500000, guid: c1000000000000000000000000000003, type: 3}
