@@ -1,0 +1,17 @@
+{
+    "name": "NH.Raft",
+    "rootNamespace": "NewHorizon.Raft",
+    "references": [
+        "NH.Core",
+        "NH.Ocean"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

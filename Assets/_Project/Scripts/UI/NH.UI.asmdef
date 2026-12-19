@@ -1,0 +1,23 @@
+{
+    "name": "NH.UI",
+    "rootNamespace": "NewHorizon.UI",
+    "references": [
+        "NH.Core",
+        "NH.Inventory",
+        "NH.Crafting",
+        "NH.Survival",
+        "NH.Building",
+        "NH.Story",
+        "UnityEngine.UI",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

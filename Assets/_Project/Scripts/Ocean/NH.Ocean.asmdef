@@ -1,0 +1,16 @@
+{
+    "name": "NH.Ocean",
+    "rootNamespace": "NewHorizon.Ocean",
+    "references": [
+        "NH.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

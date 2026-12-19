@@ -1,0 +1,17 @@
+{
+    "name": "NH.Farming",
+    "rootNamespace": "NewHorizon.Farming",
+    "references": [
+        "NH.Core",
+        "NH.Inventory"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

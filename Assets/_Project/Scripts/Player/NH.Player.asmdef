@@ -1,0 +1,19 @@
+{
+    "name": "NH.Player",
+    "rootNamespace": "NewHorizon.Player",
+    "references": [
+        "NH.Core",
+        "NH.Inventory",
+        "NH.Survival",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
