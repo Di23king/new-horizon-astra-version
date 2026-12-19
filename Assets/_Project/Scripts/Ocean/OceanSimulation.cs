@@ -46,6 +46,21 @@ namespace NewHorizon.Ocean
 
         public float SimTime => _time;
 
+        // ——— Этап 2: публикация волн в GPU-шейдер (NH_OceanWaves.hlsl) ———
+        // Макет: _NH_WavesA = (dirX, dirY, amplitude, wavelength),
+        //        _NH_WavesB = (speed, steepness, 0, 0).
+        // GPU поддерживает до MaxShaderWaves волн — держите массив waves <= 4.
+        public const int MaxShaderWaves = 4;
+
+        static readonly int WavesAId = Shader.PropertyToID("_NH_WavesA");
+        static readonly int WavesBId = Shader.PropertyToID("_NH_WavesB");
+        static readonly int WaveCountId = Shader.PropertyToID("_NH_WaveCount");
+        static readonly int OceanTimeId = Shader.PropertyToID("_NH_OceanTime");
+
+        readonly Vector4[] _shaderWaveA = new Vector4[MaxShaderWaves];
+        readonly Vector4[] _shaderWaveB = new Vector4[MaxShaderWaves];
+        bool _warnedWaveLimit;
+
         void OnEnable() => Current = this;
 
         void OnDisable()
@@ -56,6 +71,48 @@ namespace NewHorizon.Ocean
         void Update()
         {
             _time += Time.deltaTime * timeScale;
+            PushShaderGlobals();
+        }
+
+        /// <summary>
+        /// Публикует параметры волн глобальными шейдерными переменными.
+        /// Вызывается каждый кадр из Update, а редактором (Stage2GraphicsSetup)
+        /// — для превью волн в Edit Mode.
+        /// </summary>
+        public void PushShaderGlobals()
+        {
+            int count = 0;
+            if (waves != null)
+            {
+                if (waves.Length > MaxShaderWaves && !_warnedWaveLimit)
+                {
+                    Debug.LogWarning($"[OceanSimulation] Волн: {waves.Length}, GPU-шейдер поддерживает " +
+                                     $"первые {MaxShaderWaves} — остальные действуют только в CPU-семплинге.");
+                    _warnedWaveLimit = true;
+                }
+
+                for (int i = 0; i < waves.Length && count < MaxShaderWaves; i++)
+                {
+                    var w = waves[i];
+                    if (w == null) continue;
+
+                    Vector2 dir = w.direction.sqrMagnitude > 0.0001f ? w.direction.normalized : Vector2.right;
+                    _shaderWaveA[count] = new Vector4(dir.x, dir.y, w.amplitude, w.wavelength);
+                    _shaderWaveB[count] = new Vector4(w.speed, w.steepness, 0f, 0f);
+                    count++;
+                }
+            }
+
+            for (int i = count; i < MaxShaderWaves; i++)
+            {
+                _shaderWaveA[i] = Vector4.zero;
+                _shaderWaveB[i] = Vector4.zero;
+            }
+
+            Shader.SetGlobalVectorArray(WavesAId, _shaderWaveA);
+            Shader.SetGlobalVectorArray(WavesBId, _shaderWaveB);
+            Shader.SetGlobalFloat(WaveCountId, count);
+            Shader.SetGlobalFloat(OceanTimeId, _time);
         }
 
         /// <summary>Высота поверхности (только Y) в мировой точке XZ.</summary>

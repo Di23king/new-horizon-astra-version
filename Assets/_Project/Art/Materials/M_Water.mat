@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Water
+  m_Shader: {fileID: 4800000, guid: 7656e412d1c2435d92e64e8d3873e288, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _DepthFadeDistance: 12
+    - _DetailStrength: 0.35
+    - _FoamThreshold: 0.55
+    - _FresnelPower: 4
+    - _ShoreFoamDistance: 2
+    - _Smoothness: 0.92
+    - _SpecularPower: 220
+    m_Colors:
+    - _DeepColor: {r: 0.08397116, g: 0.18802337, b: 0.3490566, a: 1}
+    - _FoamColor: {r: 0.056069776, g: 0.16787457, b: 0.26415092, a: 1}
+    - _ShallowColor: {r: 0.09, g: 0.42, b: 0.47, a: 1}
+    - _SkyHorizon: {r: 0.25938946, g: 0.47578773, b: 0.6320754, a: 1}
+    - _SkyZenith: {r: 0.14684944, g: 0.31100714, b: 0.5660378, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

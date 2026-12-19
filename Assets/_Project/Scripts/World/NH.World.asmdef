@@ -3,7 +3,9 @@
     "rootNamespace": "NewHorizon.World",
     "references": [
         "NH.Core",
-        "NH.Ocean"
+        "NH.Ocean",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -6,7 +6,9 @@ namespace NewHorizon.Ocean
     /// <summary>
     /// [TEMP] CPU-смещение вершин тестовой водной поверхности волной Герстнера.
     /// Нужен, чтобы уже на Этапе 1 видеть живую воду и проверять математику волн.
-    /// На Этапе 2 заменяется полноценным GPU-шейдером океана (см. Docs, §4).
+    /// Этап 2: визуал переходит к GPU-шейдеру NH_Water — Stage2GraphicsSetup
+    /// выставляет AnimateOnCpu=false (сетка строится, коллайдер остаётся плоским,
+    /// вершины больше не анимируются на CPU). Компонент убирается на Этапе 6.
     /// </summary>
     [RequireComponent(typeof(MeshFilter))]
     [RequireComponent(typeof(MeshRenderer))]
@@ -15,6 +17,16 @@ namespace NewHorizon.Ocean
     {
         [SerializeField] int segments = 120;
         [SerializeField] float size = 250f;
+
+        [Tooltip("Этап 2: false — визуал делает GPU-шейдер воды; сетка и коллайдер строятся как раньше.")]
+        [SerializeField] bool animateOnCpu = true;
+
+        /// <summary>Этап 2: false = GPU-шейдер анимирует волну, CPU только строит сетку.</summary>
+        public bool AnimateOnCpu
+        {
+            get => animateOnCpu;
+            set => animateOnCpu = value;
+        }
 
         MeshFilter _filter;
         OceanSimulation _sim;
@@ -98,6 +110,7 @@ namespace NewHorizon.Ocean
 
         void LateUpdate()
         {
+            if (!animateOnCpu) return;
             if (_sim == null || _vertices == null || _mesh == null) return;
 
             for (int i = 0; i < _vertices.Length; i++)
